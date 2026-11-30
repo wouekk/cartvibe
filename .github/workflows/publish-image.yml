@@ -209,7 +209,7 @@ jobs:
       - name: Scan for a fixable critical vulnerability
         id: scan
         continue-on-error: true
-        uses: anchore/scan-action@27805bf3b4e84b4a5c980df22ed233c00390a439 # v7.4.2
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           image: ${{ env.CANDIDATE }}
           fail-build: true
@@ -236,7 +236,7 @@ jobs:
       # Still there after a rebuild from nothing: the publish stops here, and what the registry holds stays.
       - name: Scan the rebuilt image
         if: steps.scan.outcome == 'failure'
-        uses: anchore/scan-action@27805bf3b4e84b4a5c980df22ed233c00390a439 # v7.4.2
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           image: ${{ env.CANDIDATE }}
           fail-build: true
@@ -247,7 +247,7 @@ jobs:
       # The full vulnerability report for what is about to be published (the run's Artifacts). It never fails the
       # run: most findings are Debian packages without a fix yet, and the report is read, not gated on.
       - name: The full report
-        uses: anchore/scan-action@27805bf3b4e84b4a5c980df22ed233c00390a439 # v7.4.2
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           image: ${{ env.CANDIDATE }}
           fail-build: false
